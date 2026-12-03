@@ -1,7 +1,7 @@
 """Config flow for Leviosa shades Zone."""
 import logging
 
-from .aioleviosa import LeviosaZoneHub, discover_leviosa_zones
+from .aioleviosa import LeviosaZoneHub, LvsaApiError, discover_leviosa_zones
 import voluptuous as vol
 
 from homeassistant import config_entries, core, exceptions
@@ -48,7 +48,7 @@ async def validate_zone(hass: core.HomeAssistant, hub_address):
         )
         await hub.getHubInfo()
         _LOGGER.debug("Zone firmware v: %s", hub.fwVer)
-    except HUB_EXCEPTIONS as err:
+    except HUB_EXCEPTIONS + (LvsaApiError,) as err:
         raise CannotConnect from err
     if hub.fwVer == "invalid":
         raise CannotConnect

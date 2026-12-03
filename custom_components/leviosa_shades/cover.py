@@ -6,18 +6,16 @@ from homeassistant.components.cover import (
     CoverEntity,
     CoverEntityFeature,
 )
+from homeassistant.const import CONF_HOST
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.device_registry import DeviceInfo
 
 from .aioleviosa import LeviosaShadeGroup as tShadeGroup
 from .aioleviosa import LeviosaZoneHub as tZoneHub
-from .const import BLIND_GROUPS, DOMAIN, MANUFACTURER, MODEL
+from .const import BLIND_GROUPS, DEVICE_MAC, DOMAIN, MANUFACTURER, MODEL
 
 _LOGGER = logging.getLogger(__name__)
 
-# Estimated time it takes to complete a transition
-# from one state to another
-TRANSITION_COMPLETE_DURATION = 30
 PARALLEL_UPDATES = 1
 
 
@@ -30,8 +28,8 @@ async def async_setup_entry(hass, entry, async_add_entities):
         entry.entry_id,
     )
     hub_name = entry.title
-    hub_mac = entry.data["device_mac"]
-    hub_ip = entry.data["host"]
+    hub_mac = entry.data[DEVICE_MAC]
+    hub_ip = entry.data[CONF_HOST]
     blind_groups = entry.data[BLIND_GROUPS]
     _LOGGER.debug("Groups to create: %s", blind_groups)
     hub = tZoneHub(
@@ -46,10 +44,8 @@ async def async_setup_entry(hass, entry, async_add_entities):
         new_group_obj = hub.AddGroup(blind_group)
         entities.append(
             LeviosaBlindGroup(
-                hass,
                 hub_mac + "-" + str(new_group_obj.number),
                 new_group_obj,
-                entry.entry_id,
             )
         )
     async_add_entities(entities)
@@ -58,12 +54,10 @@ async def async_setup_entry(hass, entry, async_add_entities):
 class LeviosaBlindGroup(CoverEntity):
     """Represents a Leviosa shade group entity."""
 
-    def __init__(self, hass, blind_group_id, blind_group_obj: tShadeGroup, config_entry_id: str):
+    def __init__(self, blind_group_id, blind_group_obj: tShadeGroup):
         """Initialize the shade group."""
         self._blind_group_id = blind_group_id
         self._blind_group_obj = blind_group_obj
-        self._hass = hass
-        self._config_entry_id = config_entry_id
         
         # Populate initial/default device_info in __init__
         self._attr_device_info = DeviceInfo(
@@ -103,7 +97,7 @@ class LeviosaBlindGroup(CoverEntity):
 
     @property
     def should_poll(self):
-        """Indicate that the device does not respond to polling."""
+        """Return True so Home Assistant polls this entity."""
 
         return True
 
@@ -118,12 +112,6 @@ class LeviosaBlindGroup(CoverEntity):
         """Indicate we're managing a Roller blind motor group."""
 
         return CoverDeviceClass.SHADE
-
-    @property
-    def device_info(self):
-        """Return the device_info of the device."""
-        
-        return self._attr_device_info
 
     @property
     def is_opening(self):
@@ -159,5 +147,5 @@ class LeviosaBlindGroup(CoverEntity):
         await self._blind_group_obj.down()
 
     async def next_up_pos(self):
-        """Move to the next position down."""
+        """Move to the next position up."""
         await self._blind_group_obj.up()

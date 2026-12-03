@@ -1,10 +1,10 @@
 {
   "domain": "leviosa_shades",
   "name": "Leviosa Motor Shades",
-  "documentation": "https://www.home-assistant.io/integrations/leviosa_shades",
+  "documentation": "https://github.com/alfredcrager/LeviosaBridgeHomeAssistant",
   "issue_tracker": "https://github.com/alfredcrager/LeviosaBridgeHomeAssistant/issues",
-  "version":"2.0.2",
+  "version":"2.0.3",
   "codeowners": ["@alfredcrager"],
-  "dependencies": ["cover"],
-  "config_flow": true
+  "config_flow": true,
+  "iot_class": "local_polling"
 }

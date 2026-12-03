@@ -7,7 +7,6 @@ from homeassistant.components.cover import (
     CoverEntityFeature,
 )
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
 
 from .aioleviosa import LeviosaShadeGroup as tShadeGroup
@@ -162,18 +161,3 @@ class LeviosaBlindGroup(CoverEntity):
     async def next_up_pos(self):
         """Move to the next position down."""
         await self._blind_group_obj.up()
-        
-    async def async_added_to_hass(self) -> None:
-        """Run when entity about to be added to hass."""
-        await super().async_added_to_hass()
-        
-        # Modern HA API: Get parent device_id scoped to config_entry_id
-        via_device_id = dr.async_get_device_id_by_identifier(
-            self.hass,
-            (DOMAIN, self._blind_group_obj.Hub.hub_ip),
-            config_entry_id=self._config_entry_id,
-        )
-
-        # Upgrade device_info with via_device_id once hass & device registry are available
-        if via_device_id and self._attr_device_info:
-            self._attr_device_info["via_device_id"] = via_device_id

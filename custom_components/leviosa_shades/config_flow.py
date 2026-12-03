@@ -63,7 +63,6 @@ class LeviosaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     # if a call to the migrate method is needed; this is not implemented
     # as of March 2021
     VERSION = 1
-    CONNECTION_CLASS = config_entries.CONN_CLASS_LOCAL_POLL
     GROUPS = [
         GROUP1_NAME,
         GROUP2_NAME,

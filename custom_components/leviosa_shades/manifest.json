@@ -5,6 +5,7 @@
   "issue_tracker": "https://github.com/alfredcrager/LeviosaBridgeHomeAssistant/issues",
   "version":"2.0.3",
   "codeowners": ["@alfredcrager"],
+  "requirements": ["async-upnp-client"],
   "config_flow": true,
   "iot_class": "local_polling"
 }

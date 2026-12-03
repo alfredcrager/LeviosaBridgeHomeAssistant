@@ -1,15 +1,12 @@
 {
     "config": {
         "abort": {
-            "no_devices_found": "No devices found on the network",
-            "single_instance_allowed": "Already configured. Only a single configuration possible.",
             "device_already_configured": "This Leviosa Zone is already configured",
             "no_new_devs": "No unconfigured Leviosa Zone HUBs found"
         },
         "error": {
             "cannot_connect": "The Leviosa Zone HUB does not appear to be online",
-            "unknown": "There was an unexpected error connecting to the Leviosa Zone HUB",
-            "no_new_devs": "No unconfigured Leviosa Zone HUBs found"
+            "unknown": "There was an unexpected error connecting to the Leviosa Zone HUB"
         },
         "step": {
             "select": {
@@ -24,7 +21,6 @@
                 "description": "Details for Zone at: {ip_add}",
                 "data": {
                     "name": "Zone HUB Name",
-                    "host": "Zone IP Address",
                     "grp1_name": "Group 1 name",
                     "grp2_name": "Group 2 name",
                     "grp3_name": "Group 3 name",
@@ -32,9 +28,6 @@
                     "grp5_name": "Group 5 name",
                     "grp6_name": "Group 6 name"
                 }
-            },
-            "confirm": {
-                "description": "Ready to setup this device?"
             }
         }
     },

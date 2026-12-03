@@ -55,7 +55,6 @@ async def validate_zone(hass: core.HomeAssistant, hub_address):
     return hub.fwVer
 
 
-@config_entries.HANDLERS.register(DOMAIN)
 class LeviosaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Manages the interaction with user when a Leviosa Zone needs to be setup."""
 
@@ -73,7 +72,7 @@ class LeviosaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ]
 
     def __init__(self):
-        """Initialize the Motion Blinds flow."""
+        """Initialize the Leviosa Zone flow."""
 
         self._host = None
         self._host_uid = None
